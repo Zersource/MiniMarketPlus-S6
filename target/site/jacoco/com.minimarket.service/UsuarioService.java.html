@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuarioService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">minimarket</a> &gt; <a href="index.source.html" class="el_package">com.minimarket.service</a> &gt; <span class="el_source">UsuarioService.java</span></div><h1>UsuarioService.java</h1><pre class="source lang-java linenums">package com.minimarket.service;
+
+import com.minimarket.model.Usuario;
+import com.minimarket.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+<span class="fc" id="L11">public class UsuarioService {</span>
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    // Autenticacion simple: verifica email + password
+    public Usuario autenticar(String email, String password) {
+<span class="fc" id="L18">        Optional&lt;Usuario&gt; usuarioOpt = usuarioRepository.findByEmail(email);</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">        if (usuarioOpt.isEmpty()) {</span>
+<span class="fc" id="L20">            throw new RuntimeException(&quot;Usuario no encontrado: &quot; + email);</span>
+        }
+<span class="fc" id="L22">        Usuario usuario = usuarioOpt.get();</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (!usuario.getPassword().equals(password)) {</span>
+<span class="fc" id="L24">            throw new SecurityException(&quot;Credenciales invalidas.&quot;);</span>
+        }
+<span class="fc" id="L26">        return usuario;</span>
+    }
+
+    public Usuario registrar(Usuario usuario) {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (usuarioRepository.findByEmail(usuario.getEmail()).isPresent()) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;Ya existe un usuario con ese email.&quot;);</span>
+        }
+<span class="fc" id="L33">        return usuarioRepository.save(usuario);</span>
+    }
+
+    public Optional&lt;Usuario&gt; buscarPorEmail(String email) {
+<span class="fc" id="L37">        return usuarioRepository.findByEmail(email);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

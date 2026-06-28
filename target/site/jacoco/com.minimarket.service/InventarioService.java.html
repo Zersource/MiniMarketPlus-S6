@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InventarioService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">minimarket</a> &gt; <a href="index.source.html" class="el_package">com.minimarket.service</a> &gt; <span class="el_source">InventarioService.java</span></div><h1>InventarioService.java</h1><pre class="source lang-java linenums">package com.minimarket.service;
+
+import com.minimarket.model.Inventario;
+import com.minimarket.repository.InventarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+<span class="fc" id="L11">public class InventarioService {</span>
+
+    @Autowired
+    private InventarioRepository inventarioRepository;
+
+    // Solo ADMINISTRADOR o CAJERO pueden registrar movimientos
+    public Inventario registrarMovimiento(Inventario movimiento, String rolUsuario) {
+<span class="fc bfc" id="L18" title="All 4 branches covered.">        if (!&quot;ADMINISTRADOR&quot;.equals(rolUsuario) &amp;&amp; !&quot;CAJERO&quot;.equals(rolUsuario)) {</span>
+<span class="fc" id="L19">            throw new SecurityException(&quot;No tiene permisos para registrar movimientos de inventario.&quot;);</span>
+        }
+<span class="pc bpc" id="L21" title="1 of 4 branches missed.">        if (movimiento.getCantidad() == null || movimiento.getCantidad() &lt;= 0) {</span>
+<span class="fc" id="L22">            throw new IllegalArgumentException(&quot;La cantidad debe ser mayor a cero.&quot;);</span>
+        }
+<span class="fc bfc" id="L24" title="All 4 branches covered.">        if (!&quot;ENTRADA&quot;.equals(movimiento.getTipoMovimiento()) &amp;&amp; !&quot;SALIDA&quot;.equals(movimiento.getTipoMovimiento())) {</span>
+<span class="fc" id="L25">            throw new IllegalArgumentException(&quot;Tipo de movimiento invalido. Use ENTRADA o SALIDA.&quot;);</span>
+        }
+<span class="fc" id="L27">        return inventarioRepository.save(movimiento);</span>
+    }
+
+    public List&lt;Inventario&gt; listarMovimientos() {
+<span class="fc" id="L31">        return inventarioRepository.findAll();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
